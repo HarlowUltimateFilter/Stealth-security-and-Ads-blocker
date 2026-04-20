@@ -1,0 +1,143 @@
+! =========================================================
+! 🔥 ULTIMATE MASTER ADBLOCK FILTER (CLEAN + AGGRESSIVE)
+! =========================================================
+
+! ===== CORE AD NETWORKS =====
+||doubleclick.net^
+||googlesyndication.com^
+||adservice.google.com^
+||amazon-adsystem.com^
+||ads.yahoo.com^
+||ads.twitter.com^
+
+! ===== GLOBAL AD/TRACKER PATTERNS =====
+||ad.*^
+||ads.*^
+||tracker.*^
+||analytics.*^
+
+! ===== TRACKERS =====
+||google-analytics.com^
+||analytics.google.com^
+||facebook.net^
+||connect.facebook.net^
+||pixel.*^
+
+! ===== YOUTUBE HARD BLOCK =====
+
+! Remove ad UI
+youtube.com##.ytp-ad-module
+youtube.com##.ytp-ad-overlay-container
+youtube.com##.ytp-ad-text-overlay
+youtube.com##.ytp-ad-player-overlay
+youtube.com##.video-ads
+youtube.com##.ytp-ad-progress-list
+
+! Remove promoted content
+youtube.com##ytd-promoted-video-renderer
+youtube.com##ytd-display-ad-renderer
+youtube.com##ytd-promoted-sparkles-web-renderer
+youtube.com##ytd-banner-promo-renderer
+
+! Block ad endpoints (partial)
+||youtube.com/pagead/
+||youtube.com/api/stats/ads
+||youtube.com/get_midroll_info
+||youtube.com/ptracking
+
+! Kill tracking
+||youtube.com/api/stats/*
+||youtube.com/generate_204
+
+! Remove mobile/app annoyances
+youtube.com##.mobile-topbar-header
+youtube.com##.ytm-promo
+youtube.com##.upsell-dialog
+
+! Script overrides (AI-like behavior)
+youtube.com##+js(set, ytInitialPlayerResponse.adPlacements, [])
+youtube.com##+js(set, playerAds, [])
+youtube.com##+js(set, adPlacements, [])
+youtube.com##+js(nano-setInterval-booster)
+
+! ===== POPUPS / OVERLAYS =====
+##.popup
+##.modal
+##.overlay
+##.subscribe-box
+##.newsletter
+##.signup-popup
+
+! ===== APP BANNERS =====
+##.app-banner
+##.smart-banner
+##.open-in-app
+##.mobile-app-banner
+##[class*="app"][class*="banner"]
+
+! ===== STICKY / FLOATING =====
+##.sticky-ad
+##.fixed-ad
+##.bottom-banner
+##.top-banner
+
+! ===== SOCIAL ADS =====
+facebook.com##[aria-label="Sponsored"]
+facebook.com##div:has-text(Sponsored)
+twitter.com##div:has-text(Promoted)
+
+! ===== WIDGETS / RECOMMENDATION =====
+##.outbrain
+##.taboola
+##.zergnet
+##.promo-widget
+##.recommendation-box
+##.widget
+
+! ===== CHAT / FLOATING UI =====
+##.intercom-lightweight-app
+##.crisp-client
+##.drift-widget
+##.livechat
+
+! ===== COOKIE / GDPR =====
+##.cookie-banner
+##.consent
+##.gdpr
+##.privacy-popup
+
+! ===== MEDIA (SMART BLOCK) =====
+||*.gif^$domain=ads.*
+||*.mp4^$domain=ads.*
+||*.webm^$domain=ads.*
+
+! ===== AGGRESSIVE COSMETIC =====
+##[class*="ad"]
+##[class*="banner"]
+##[class*="popup"]
+##[class*="promo"]
+##[id*="ad"]
+
+! ===== FIXED ELEMENT REMOVAL =====
+##[style*="position:fixed"]
+##[style*="position: sticky"]
+
+! ===== SCRIPT / RESOURCE CONTROL =====
+*$font,third-party
+*$script,third-party
+
+! ===== URL CLEANING =====
+*$removeparam=utm_source
+*$removeparam=utm_medium
+*$removeparam=utm_campaign
+*$removeparam=utm_*
+
+! ===== ANTI-ADBLOCK BYPASS =====
+##+js(set, adblockDetected, false)
+##+js(set, canRunAds, true)
+##+js(nano-stb)
+##+js(nano-mub)
+
+! =========================================================
+! END
+! =========================================================
